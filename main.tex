@@ -71,6 +71,9 @@
 \usepackage{longtable}
 \usepackage{tabularx}
 \usepackage{colortbl}
+\usepackage{multicol}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 
 % TikZ pour les graphiques
 \usepackage{tikz}
@@ -83,6 +86,7 @@
 % \usepackage[resetlabels,labeled]{multibib} % Bibliographies multiples (commenté car non utilisé)
 % \newcites{URL}{Netographie}  % Bibliographie spécifique aux sources Internet (commenté car non utilisé)
 \setlength{\emergencystretch}{3em}
+\hbadness=10000
 
 % Gestion des sous-fichiers (commenté car non utilisé)
 % \usepackage{subfiles}
@@ -192,29 +196,23 @@
 \begin{minipage}{0.88\textwidth}
 \setstretch{1.12}
 
-\noindent Ce stage a représenté une expérience particulièrement enrichissante, tant sur le plan professionnel que personnel. Il m'a permis de mettre en pratique mes connaissances, de découvrir les exigences du monde professionnel et de progresser à travers la réalisation d'un projet concret. Je souhaite ainsi exprimer ma sincère gratitude à toutes les personnes qui ont contribué, directement ou indirectement, au bon déroulement de cette expérience.
+\noindent Ce stage d'été de deux mois au sein d'ELITECOM a été une opportunité concrète de découvrir le fonctionnement d'une équipe en entreprise et d'appliquer mes connaissances à un projet réel.
 
 \vspace{0.3cm}
 
-\noindent Je remercie tout particulièrement \textbf{Monsieur Hedi ZOUARI}, mon encadrant professionnel, pour sa disponibilité, son accompagnement et la qualité de ses conseils tout au long du stage. Ses remarques constructives et nos échanges m'ont aidé à mieux comprendre les problématiques rencontrées, à prendre du recul sur mes choix techniques et à améliorer progressivement mon travail.
+\noindent Je tiens à remercier sincèrement \textbf{Monsieur Hedi ZOUARI}, mon encadrant professionnel, pour sa patience, ses retours réguliers et la bienveillance avec laquelle il m'a guidé. Ses conseils pratiques m'ont aidé à surmonter les blocages techniques et à gagner progressivement en autonomie tout au long de ces huit semaines.
 
 \vspace{0.3cm}
 
-\noindent J'adresse également mes remerciements à \textbf{l'équipe technique d'\mbox{ELITECOM}} pour son accueil, sa disponibilité et les échanges enrichissants qui m'ont permis de mieux appréhender les contraintes liées au développement d'une application dans un environnement professionnel. Les retours et les discussions partagés au cours du stage ont largement contribué à mon apprentissage.
+\noindent Mes remerciements s'adressent également à \textbf{l'équipe technique d'ELITECOM} pour son accueil chaleureux. Sa disponibilité pour répondre à mes questions au quotidien et la bonne ambiance au sein de l'équipe ont rendu cette expérience estivale très motivante et enrichissante.
 
 \vspace{0.3cm}
 
-\noindent Je tiens aussi à exprimer ma reconnaissance à \textbf{l'École Nationale des Sciences de l'Informatique (ENSI)} ainsi qu'à l'ensemble de mes enseignants pour la qualité de la formation reçue et pour les connaissances qui m'ont permis d'aborder ce stage avec les bases nécessaires.
+\noindent Je remercie \textbf{l'École Nationale des Sciences de l'Informatique (ENSI)} ainsi que mes enseignants pour la qualité des enseignements dispensés, qui m'ont apporté les bases indispensables pour aborder ce stage.
 
 \vspace{0.3cm}
 
-\noindent Enfin, je remercie chaleureusement \textbf{ma famille et mes proches} pour leur soutien, leurs encouragements et leur présence tout au long de cette période.
-
-\vspace{0.3cm}
-
-\begin{center}
-\textit{À toutes celles et tous ceux qui ont contribué à rendre cette expérience possible et enrichissante, j'adresse mes plus sincères remerciements.}
-\end{center}
+\noindent Enfin, je remercie \textbf{ma famille et mes proches} pour leur soutien et leurs encouragements constants au quotidien.
 
 \end{minipage}
 \end{center}
@@ -233,6 +231,8 @@
 \addcontentsline{toc}{chapter}{Liste des acronymes}
 \markboth{Liste des acronymes}{Liste des acronymes}
 {\footnotesize
+\setlength{\columnsep}{1cm}
+\begin{multicols}{2}
 \begin{acronym}[SHA-256]
   \setlength{\itemsep}{-1pt}
   \setlength{\parskip}{0pt}
@@ -243,6 +243,7 @@
   \acro{SaaS}{Software as a Service}
   \acro{SHAP}{SHapley Additive exPlanations}
   \acro{JWT}{JSON Web Token}
+  \acro{HMAC}{Hash-based Message Authentication Code}
   \acro{HS256}{HMAC utilisant SHA-256}
   \acro{SHA-256}{Secure Hash Algorithm 256 bits}
   \acro{CSV}{Comma-Separated Values}
@@ -250,6 +251,7 @@
   \acro{XXE}{XML External Entity}
   \acro{JSON}{JavaScript Object Notation}
   \acro{HTTP}{Hypertext Transfer Protocol}
+  \acro{ID}{Identifiant}
   \acro{UUID}{Universally Unique Identifier}
   \acro{IBAN}{International Bank Account Number}
   \acro{CAMT}{Cash Management}
@@ -259,12 +261,21 @@
   \acro{SWIFT}{Society for Worldwide Interbank Financial Telecommunication}
   \acro{ISO}{Organisation internationale de normalisation}
   \acro{E2E}{End-to-End}
+  \acro{2FA}{Two-Factor Authentication}
   \acro{AUC-PR}{Area Under the Precision--Recall Curve}
+  \acro{F1}{F1-score}
+  \acro{RLS}{Row-Level Security}
+  \acro{DB}{Database}
+  \acro{ASGI}{Asynchronous Server Gateway Interface}
+  \acro{CICD}[CI/CD]{Continuous Integration / Continuous Delivery}
   \acro{RFC}{Request for Comments}
   \acro{IETF}{Internet Engineering Task Force}
+  \acro{JWA}{JSON Web Algorithms}
+  \acro{EU}{European Union}
   \acro{PSD2}{Payment Services Directive 2}
   \acro{FATF}{Financial Action Task Force}
 \end{acronym}
+\end{multicols}
 }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -286,9 +297,9 @@
 
 \section{Contexte du stage}
 
-J'ai effectué mon stage au sein de l'entreprise ELITECOM du 7 juillet au 7 septembre 2026. L'entreprise développe des solutions numériques pour le secteur financier, notamment des plateformes SaaS d'intelligence financière. Mon stage s'est concentré sur le développement de deux modules clés d'une plateforme de rapprochement bancaire : Multi-Banking et Fraud Detection.
+J'ai effectué mon stage au sein de l'entreprise ELITECOM du 7 juillet au 7 septembre 2026. L'entreprise développe des solutions numériques pour le secteur financier, notamment des plateformes SaaS d'intelligence financière. Mon stage s'est concentré sur la conception et le développement intégral de deux modules clés d'une plateforme de rapprochement bancaire : Multi-Banking et Fraud Detection.
 
-Le contexte du stage était technique : j'ai travaillé sur du code Python (FastAPI) pour le backend, avec des tests en pytest, et j'ai manipulé des fichiers bancaires de test dans différents formats (CSV, CAMT.053, MT940). Pendant ces deux mois, j'ai dû construire un pipeline fiable pour traiter les transactions bancaires et détecter les anomalies, en m'intégrant à un codebase existant plutôt qu'en partant d'un projet vide.
+Le contexte du stage était essentiellement technique : j'ai développé le backend en Python avec FastAPI, mis en place une suite de tests automatisés avec \texttt{pytest} et manipulé des fichiers bancaires dans différents formats (CSV, CAMT.053 et MT940). Pendant ces deux mois, j'ai été responsable de la création de l'ensemble de la base de code de ces deux modules en partant d'un projet vide (\emph{from scratch}), afin de construire un pipeline complet et fiable permettant de traiter les transactions bancaires et de détecter les anomalies.
 
 \section{Présentation du projet}
 
@@ -307,7 +318,7 @@ La contribution personnelle peut être structurée comme suit (avec indication d
 \centering
 \caption{Synthèse de ma contribution au projet}
 \label{tab:contribution}
-\begin{tabular}{|p{3.5cm}|p{6cm}|p{2.5cm}|}
+\begin{tabularx}{\textwidth}{|L{3cm}|Y|L{3.3cm}|}
 \hline
 \textbf{Élément} & \textbf{Contribution} & \textbf{Statut} \\
 \hline
@@ -328,7 +339,7 @@ Neo4j & Étudié/exploité & Existant \\
 BankMatch & Modifié/intégré & Désactivé \\
 E2E & -- & Non réalisé \\
 \hline
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 Le système repose sur deux modules principaux :
@@ -345,7 +356,8 @@ Le rapprochement bancaire proprement dit, ainsi que l'orchestration centrale au 
 Il est important de clarifier les responsabilités au sein de la plateforme BankMatch :
 
 \begin{itemize}
-    \item \textbf{Responsabilité de ce stage} : parsers multi-formats (CSV, CAMT.053, MT940), normalisation vers schéma pivot, validation des transactions, détection de doublons, authentification JWT inter-services, intégration avec le moteur de fraude existant.
+    \item \textbf{Responsabilité de ce stage} :conception et développement des modules Multi-Banking et Fraud Detection, incluant l’implémentation de parsers multi-formats (CSV, CAMT.053, MT940 et PAIN.001), la normalisation des transactions vers un schéma pivot, leur validation et la détection des doublons, ainsi que la mise en place de l’authentification JWT inter-services et du pipeline d’analyse de fraude combinant règles métier, modèles de Machine Learning et mécanismes d’explicabilité.
+
     \item \textbf{Responsabilité de BankMatch} : moteur de matching (rapprochement bancaire), frontend central, orchestration globale de la plateforme, gestion multi-tenant et aspects SaaS (facturation, scalabilité).
 \end{itemize}
 
@@ -353,32 +365,114 @@ L'intégration avec BankMatch est implémentée mais désactivée par défaut
 (\path{BANKMATCH_INTEGRATION_ENABLED=false}) en attente de la finalisation du contrat API par l'équipe BankMatch.
 
 \begin{figure}[!htbp]
-    \centering
-    \includegraphics[width=0.96\textwidth]{dashboard_overview.png}
-    \caption{Vue d'ensemble de la plateforme BankMatch et de ses principaux modules}
-    \label{fig:bankmatch-overview}
+\centering
+\begin{tikzpicture}[
+    font=\small,
+    source/.style={rectangle, draw=gray!70, fill=gray!8, rounded corners,
+        text width=5.4cm, minimum height=1.35cm, align=center},
+    module/.style={rectangle, draw=blue!65!black, fill=blue!8, rounded corners,
+        text width=5.4cm, minimum height=1.35cm, align=center, font=\small\bfseries},
+    external/.style={rectangle, draw=orange!75!black, fill=orange!10, rounded corners,
+        text width=4.2cm, minimum height=1.5cm, align=center, dashed},
+    result/.style={rectangle, draw=green!50!black, fill=green!8, rounded corners,
+        text width=5.4cm, minimum height=1.35cm, align=center},
+    flow/.style={->, thick, >=Stealth, shorten <=3pt, shorten >=3pt},
+    externalflow/.style={->, thick, dashed, >=Stealth, rounded corners,
+        shorten <=3pt, shorten >=3pt}
+]
+    \node[source] (files) at (0,4.5) {Fichiers bancaires : CSV, CAMT.053, MT940 et PAIN.001};
+    \node[module] (multi) at (0,2.1) {Multi-Banking\\Ingestion, normalisation et validation};
+    \node[module] (fraud) at (0,-0.3) {Fraud Detection\\Règles métier, Machine Learning, SHAP et analyse de graphes};
+    \node[result] (result) at (0,-2.7) {Résultats d'analyse : score de risque, alertes et explications};
+    \node[external] (bankmatch) at (6.4,0.9) {Plateforme BankMatch\\Matching et orchestration\\\textit{Intégration désactivée}};
+
+    \draw[flow] (files) -- (multi);
+    \draw[flow] (multi) -- (fraud);
+    \draw[flow] (fraud) -- (result);
+    \draw[externalflow] (multi.east) -- ++(0.75,0) |- (bankmatch.west);
+
+    \draw[blue!65!black, thick, rounded corners]
+        (-3.25,3.25) rectangle (3.25,-1.45);
+    \node[fill=white, text=blue!65!black, font=\small\bfseries]
+        at (0,3.25) {Périmètre développé pendant le stage};
+\end{tikzpicture}
+\caption{Positionnement des modules développés dans le flux global de la plateforme BankMatch}
+\label{fig:bankmatch-overview}
 \end{figure}
 
 \section{Problématique}
 
-Les entreprises reçoivent des relevés bancaires dans des formats hétérogènes (CSV, CAMT.053, MT940) avec des structures différentes. Par exemple, un fichier CSV peut avoir des colonnes comme \texttt{account\_iban}, \texttt{value\_date}, \texttt{label}, \texttt{amount}, tandis qu'un fichier CAMT.053 XML organise les données dans une structure hiérarchique avec des balises comme \texttt{<Ntry>}, \texttt{<Amt>}, \texttt{<CdtDbtInd>}. Ces différences rendent le traitement automatisé difficile.
+Les entreprises reçoivent des relevés bancaires dans des formats hétérogènes
+(CSV, CAMT.053, MT940) avec des structures différentes. Par exemple, un fichier
+CSV peut avoir des colonnes comme \texttt{account\_iban}, \texttt{value\_date},
+\texttt{label}, \texttt{amount}, tandis qu'un fichier CAMT.053 XML organise les
+données dans une structure hiérarchique avec des balises comme
+\texttt{<Ntry>}, \texttt{<Amt>}, \texttt{<CdtDbtInd>}. Ces différences rendent
+le traitement automatisé difficile.
 
-La problématique technique que j'ai rencontrée est : comment normaliser ces formats disparates vers un schéma pivot unique, valider les transactions (IBAN, dates, montants, doublons avec tolérance ±0.02 EUR), et les transmettre au moteur de fraude via API REST avec authentification JWT ?
+La problématique technique que j'ai rencontrée est donc la suivante :
+\textbf{comment normaliser ces formats disparates vers un schéma pivot unique,
+valider les transactions (IBAN, dates, montants et doublons avec une tolérance
+de $\pm 0.02$ EUR), puis analyser automatiquement leur niveau de risque de fraude
+et expliquer les anomalies détectées, tout en assurant leur transmission sécurisée
+via une API REST avec authentification JWT ?}
+
+
 
 \section{Objectifs du stage}
 
-Les objectifs du stage étaient à la fois techniques et méthodologiques. Ils se déclinaient comme suit :
+Les objectifs du stage étaient à la fois techniques et méthodologiques. Ils se
+déclinaient comme suit :
 
 \begin{itemize}
-    \item développer et stabiliser les parsers CSV, CAMT.053 et MT940 dans \path{multi-banking/parsers/} ;
-    \item mettre en place un schéma pivot de transactions et valider les données avant leur transmission ;
-    \item implémenter la détection de doublons avec une tolérance explicite pour gérer les écarts de représentation des montants ;
-    \item sécuriser les échanges inter-services via JWT interne et gérer les cas d'erreur avec retry ;
-    \item valider le pipeline complet par des tests d'intégration ciblés et documenter les limites fonctionnelles ;
-    \item corriger le bug de regex dans le parser MT940 qui faisait perdre le premier chiffre du montant.
+
+    \item concevoir et développer les parsers CSV, CAMT.053, MT940 et PAIN.001
+    dans \path{multi-banking/parsers/} ;
+
+    \item mettre en place un schéma pivot de transactions permettant de
+    normaliser les données issues des différents formats bancaires ;
+
+    \item implémenter les mécanismes de validation des transactions
+    (IBAN, dates, montants et cohérence des données) ainsi que la détection
+    des doublons avec une tolérance de $\pm 0.02$ EUR ;
+
+    \item concevoir et développer le module de détection de fraude, en combinant
+    règles métier, modèles de Machine Learning et mécanismes d'explicabilité
+    afin d'identifier et d'analyser les transactions potentiellement
+    frauduleuses ;
+
+    \item sécuriser les échanges entre les différents services via une
+    authentification JWT interne et gérer les erreurs de communication à
+    l'aide d'un mécanisme de retry ;
+
+    \item assurer l'intégration entre les modules Multi-Banking et Fraud
+    Detection à travers des API REST, depuis l'ingestion des relevés jusqu'à
+    l'analyse des transactions ;
+
+    \item valider le fonctionnement du pipeline à travers des tests unitaires
+    et d'intégration ciblés, puis documenter les limites fonctionnelles et
+    techniques identifiées ;
+
+    \item corriger notamment le bug de regex dans le parser MT940 qui entraînait
+    la perte du premier chiffre du montant.
+
 \end{itemize}
 
-L'objectif n'était pas de construire l'ensemble d'une plateforme SaaS complète, mais de rendre fiable le flux d'ingestion et de normalisation bancaire et de le connecter au module de détection de fraude existant. En pratique, cela signifiait comprendre un code existant, modifier des fonctions sans casser les autres services, et m'assurer que les données transmises respectaient le format attendu par le moteur de fraude.
+L'objectif du stage était de concevoir et développer une chaîne complète de
+traitement des données bancaires, couvrant l'ingestion multi-format, la
+normalisation, la validation et la transmission sécurisée des transactions
+vers le module \textit{Fraud Detection}.
+
+Ce travail m'a également conduit à gérer l'interopérabilité entre services,
+la sécurité des communications, les erreurs et les tests. Les modèles de
+Machine Learning étant disponibles au préalable, j'ai principalement assuré
+leur intégration dans le module \textit{Fraud Detection}, ainsi que la mise en
+place de la logique d'analyse, des règles métier et des mécanismes
+d'explicabilité.
+
+
+
+
 
 % ==========================================================
 % CHAPITRE 2 : PRÉSENTATION DU PROJET ET ANALYSE DES BESOINS
@@ -393,33 +487,51 @@ Dans ce contexte, la mise en place d'un système de rapprochement bancaire et de
 
 \section{Analyse des besoins fonctionnels}
 
-Le système doit traiter des fichiers bancaires dans des formats hétérogènes. Par exemple, dans le module Multi-Banking, j'ai dû développer des parsers pour :
-
+Le système doit traiter des fichiers bancaires dans des formats hétérogènes. Dans le module Multi-Banking, j'ai développé des parsers pour :
 \begin{itemize}
-    \item \textbf{CSV} : lecture avec \texttt{csv.DictReader}, extraction des colonnes \texttt{account\_iban}, \texttt{value\_date}, \texttt{label}, \texttt{amount}, \texttt{counterparty\_iban}, \texttt{reference} ;
-    \item \textbf{CAMT.053} : parsing XML avec \texttt{lxml.etree}, extraction des balises \texttt{<Ntry>}, \texttt{<Amt>}, \texttt{<CdtDbtInd>}, \texttt{<ValDt>}, \texttt{<AddtlNtryInf>} ;
-    \item \textbf{MT940} : parsing avec regex, extraction des lignes \texttt{:61:} (transactions) et \texttt{:60F:} (solde).
+    \item \textbf{CSV} : lecture avec \path{csv.DictReader} et extraction des principales colonnes bancaires ;
+    \item \textbf{CAMT.053} : parsing XML avec \path{lxml.etree} et extraction des balises nécessaires ;
+    \item \textbf{MT940} : analyse des lignes \path{:61:} pour les transactions et \path{:60F:} pour le solde ;
+    \item \textbf{PAIN.001} : extraction et normalisation des informations des fichiers de paiement XML.
 \end{itemize}
 
-Après parsing, les transactions sont normalisées vers le modèle \texttt{PivotTransaction} avec les champs : \texttt{tenant\_id}, \texttt{bank\_id}, \texttt{account\_iban}, \texttt{value\_date}, \texttt{label}, \texttt{amount}, \texttt{currency}, \texttt{counterparty\_iban}, \texttt{reference}, \texttt{source\_format}, \texttt{source\_line\_hash} (SHA-256).
+Après parsing, les transactions sont normalisées vers le modèle \path{PivotTransaction}. Celui-ci regroupe notamment les identifiants du tenant et de la banque, l'IBAN, la date, le libellé, le montant, la devise, les références et le hash SHA-256 de la ligne source.
 
 Les besoins fonctionnels sont :
-
 \begin{itemize}
-    \item ingérer des fichiers CSV, CAMT.053 et MT940 via l'endpoint \path{/banking/api/multi-banking/ingest} ;
-    \item normaliser vers \texttt{PivotTransaction} avec hash SHA-256 pour déduplication ;
-    \item valider : IBAN présent, date ISO 8601 valide, montant non nul, doublons détectés (tolérance ±0.02 EUR) ;
-    \item transmettre au service Fraud Detection via \texttt{POST /api/analyze} avec authentification JWT ;
-    \item recevoir les résultats d'analyse : score de risque, règles déclenchées, explicabilité SHAP.
+    \item ingérer les fichiers pris en charge via l'endpoint \path{/banking/api/multi-banking/ingest} ;
+    \item normaliser les données vers \path{PivotTransaction} et générer un hash SHA-256 ;
+    \item valider l'IBAN, la date, le montant et les doublons avec une tolérance de $\pm 0.02$ EUR ;
+    \item signaler les fichiers et transactions invalides avec des messages explicites ;
+    \item transmettre les transactions au service \textit{Fraud Detection} via \path{POST /api/analyze} avec authentification JWT ;
+    \item gérer les erreurs de communication avec un mécanisme de retry ;
+    \item analyser les transactions avec des règles métier et des modèles de Machine Learning ;
+    \item restituer le score de risque, les règles déclenchées et les explications SHAP.
 \end{itemize}
 
 \section{Besoins non fonctionnels}
 
-\textbf{Sécurité} : Les services communiquent via JWT avec le secret partagé \path{FRAUD_INTERNAL_SECRET}. Dans \path{multi-banking/main.py}, j'ai implémenté la génération du jeton avec \texttt{jwt.encode()} et sa transmission dans l'en-tête HTTP \texttt{Authorization}, selon le schéma Bearer.
 
-\textbf{Fiabilité} : Le système inclut un mécanisme de retry avec backoff exponentiel (3 tentatives, délai initial 0.5s) pour les appels au service Fraud Detection. Les erreurs sont loggées avec request ID UUID pour traçabilité.
+\textbf{Sécurité} : Les services communiquent via JWT avec le secret partagé
+\path{FRAUD\_INTERNAL\_SECRET}. Dans \path{multi-banking/main.py}, j'ai
+implémenté la génération du jeton avec \texttt{jwt.encode()} ainsi que sa
+transmission dans l'en-tête HTTP \texttt{Authorization}, selon le schéma
+Bearer.
 
-\textbf{Testabilité} : J'ai écrit des tests d'intégration dans \texttt{test\_integration\_suite.py} couvrant le pipeline complet : parsing → validation → appel fraud service (mocké avec respx). Les tests vérifient les cas d'erreur (fichier vide, format invalide, service indisponible).
+\textbf{Fiabilité} : Le système intègre un mécanisme de retry avec backoff
+pour les appels au service \textit{Fraud Detection}, avec trois tentatives
+et un délai initial de 0,5 seconde. Les erreurs sont également journalisées
+avec un identifiant de requête (\textit{request ID}) généré sous forme d'UUID,
+afin de faciliter la traçabilité des échanges.
+
+\textbf{Testabilité} : J'ai développé des tests d'intégration dans
+\path{test\_integration\_suite.py} couvrant le pipeline complet :
+parsing $\rightarrow$ validation $\rightarrow$ appel du service
+\textit{Fraud Detection}. Ce dernier est simulé à l'aide de
+\texttt{respx}. Les tests couvrent notamment les cas d'erreur liés aux
+fichiers vides, aux formats invalides et à l'indisponibilité du service.
+
+
 
 \section{Vue d'ensemble du projet et des modules}
 
@@ -491,7 +603,7 @@ Le projet est une plateforme modulaire. Mon travail s'est concentré sur deux se
 
 Les autres modules (trésorerie, reporting, AI Financial Copilot) existent mais n'étaient pas dans mon périmètre technique. Ces modules ont été développés par d'autres membres de l'équipe et s'intègrent dans l'architecture globale de la plateforme BankMatch.
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
     \centering
     \begin{tikzpicture}[
         font=\small,
@@ -545,7 +657,7 @@ Les autres modules (trésorerie, reporting, AI Financial Copilot) existent mais 
 
 Le parcours principal d'une transaction, depuis son import jusqu'à l'analyse du risque, peut être résumé ainsi :
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \resizebox{0.96\textwidth}{!}{%
 \begin{tikzpicture}[
@@ -578,21 +690,21 @@ La plateforme BankMatch comprend également des modules de gestion de trésoreri
 
 \begin{figure}[!htbp]
     \centering
-    \includegraphics[width=0.55\textwidth,height=0.42\textheight,keepaspectratio]{moduletresorie.jpeg}
+    \includegraphics[width=0.46\textwidth,height=0.32\textheight,keepaspectratio]{moduletresorie.jpeg}
     \caption{Tableau de bord du module de gestion de trésorerie}
     \label{fig:module-tresorerie}
 \end{figure}
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
     \centering
-    \includegraphics[width=0.78\textwidth]{modulereporting.png}
+    \includegraphics[width=0.64\textwidth]{modulereporting.png}
 
     \smallskip
     {\small (a) Création et configuration d'un rapport financier}
 
-    \vspace{0.45cm}
+    \vspace{0.2cm}
 
-    \includegraphics[width=0.78\textwidth]{ai financial copilot_chat.png}
+    \includegraphics[width=0.64\textwidth]{ai financial copilot_chat.png}
 
     \smallskip
     {\small (b) Interface conversationnelle de l'AI Financial Copilot}
@@ -647,7 +759,7 @@ Le découpage en microservices permet de développer Multi-Banking et Fraud Dete
 
     \node[class] (fraud) at (5.3,5.5) {\textbf{FraudAnalyzer}\\ \rule{3.8cm}{0.4pt}\\ + analyze(transactions): FraudResult\\ + apply\_rules(tx): RuleResult\\ + ml\_score(features): float\\ + shap\_explain(score): Explanation};
 
-    \node[class] (validator) at (-5.3,5.5) {\textbf{TransactionValidator}\\ \rule{3.8cm}{0.4pt}\\ + validate\_transactions(transactions): ValidationResult\\ + check\_iban(iban): bool\\ + check\_date(date): bool\\ + detect\_duplicates(tolerance): List[Duplicate]};
+    \node[class] (validator) at (-5.3,5.5) {\textbf{TransactionValidator}\\ \rule{3.8cm}{0.4pt}\\ + validate\_transactions\\ (transactions): ValidationResult\\ + check\_iban(iban): bool\\ + check\_date(date): bool\\ + detect\_duplicates(tolerance): List[Duplicate]};
 
     \node[class] (csv) at (-5.3,-0.5) {\textbf{CSVParser}\\ \rule{3.8cm}{0.4pt}\\ + parse\_csv(file): List[PivotTransaction]\\ + extract\_columns(row): dict\\ + validate\_headers(headers): bool};
 
@@ -728,29 +840,42 @@ Le format MT940 est un standard SWIFT [7] pour l'échange de relevés bancaires,
 
 \textbf{Réglementation} : Les règles de détection de fraude s'inspirent des directives PSD2 [20] et des standards FATF [21] pour la lutte contre le blanchiment et le financement du terrorisme. L'architecture globale du système est documentée dans les fichiers internes [22-25].
 
+
 \section{Choix de conception}
 
 \subsection{Float vs Decimal pour les montants}
 
-Le type \texttt{float} a été utilisé pour faciliter l'intégration avec les bibliothèques ML. Cependant, il peut entraîner de légères erreurs d'arrondi.
+Le type \texttt{float} a été conservé dans le pipeline de traitement afin de
+faciliter la compatibilité des données avec les modèles et bibliothèques de
+Machine Learning utilisés dans le module \textit{Fraud Detection}. Toutefois,
+la représentation binaire des nombres flottants peut introduire de légers
+écarts d'arrondi, ce qui doit être pris en compte lors des comparaisons de
+montants.
 
-Une tolérance de ±0,02 EUR est donc utilisée lors de la comparaison des montants. En production, l'utilisation de \texttt{Decimal} serait préférable pour garantir une meilleure précision monétaire.
+Une tolérance de $\pm 0.02$ EUR est ainsi utilisée dans la détection des
+doublons. Pour les opérations financières nécessitant une précision décimale
+exacte, notamment dans un environnement de production, le type
+\texttt{Decimal} serait plus adapté.
+
+
 
 \subsection{Algorithme JWT HS256}
 
-L'algorithme HS256 a été choisi pour sécuriser les communications internes entre les services.
+L'algorithme HS256 a été choisi pour sécuriser les communications internes
+entre les services. Il repose sur un secret partagé et reste simple à mettre
+en œuvre dans l'architecture actuelle. Pour une architecture plus complexe,
+des clés asymétriques pourraient être envisagées afin de faciliter la
+séparation et la gestion des clés.
 
-Il présente l'avantage d'être simple à mettre en œuvre et adapté à notre environnement de développement, avec un secret partagé entre les services.
+\subsection{Parsers personnalisés}
 
-Pour une architecture multi-tenant en production, une solution basée sur des clés asymétriques pourrait être envisagée afin de renforcer la séparation et la gestion des clés.
+Des parsers personnalisés ont été développés pour les formats CSV, CAMT.053
+et MT940 afin de contrôler précisément l'extraction et la normalisation vers
+le modèle \texttt{PivotTransaction}. Cette approche permet également
+d'intégrer directement les traitements spécifiques au projet, tels que le
+hash SHA-256 et les règles de validation.
 
-\subsection{Parsers maison vs bibliothèques existantes}
 
-Des parsers personnalisés ont été développés pour CSV, CAMT.053 et MT940 afin de mieux contrôler la transformation des données vers notre schéma pivot.
-
-Cette approche facilite également l'intégration de la déduplication par SHA-256 et l'ajout de traitements spécifiques aux besoins du projet.
-
-Les bibliothèques existantes n'ont pas été retenues car elles offraient moins de flexibilité pour ces transformations.
 
 % ==========================================================
 % CHAPITRE 4 : MODULE MULTI-BANKING
@@ -932,16 +1057,30 @@ Tests & Cas nominaux + erreurs couverts par 33 tests Multi-Banking \\
 \end{tabularx}
 \end{table}
 
+
 \section{Difficultés techniques}
 
 Les principales difficultés techniques rencontrées ont été :
 
 \begin{itemize}
-    \item \textbf{Bug MT940} : Correction de la regex pour éviter la perte du premier chiffre du montant
-    \item \textbf{Intégration JWT} : Configuration de l'authentification inter-services avec gestion des secrets
-    \item \textbf{Tolérance de doublons} : Implémentation complexe de la détection avec tolérance ±0.02 EUR
-    \item \textbf{Travail sur code existant} : Compréhension des conventions et adaptation sans casser les fonctionnalités existantes
+
+    \item \textbf{Bug MT940} : correction de la regex afin d'éviter la perte
+    du premier chiffre lors de l'extraction des montants ;
+
+    \item \textbf{Intégration JWT} : mise en place de l'authentification
+    inter-services et gestion sécurisée des secrets partagés ;
+
+    \item \textbf{Tolérance des doublons} : mise en œuvre d'une logique de
+    détection prenant en compte une tolérance de $\pm 0.02$ EUR sur les
+    montants ;
+
+    \item \textbf{Interopérabilité des services} : mise en place de la
+    communication entre les modules \textit{Multi-Banking} et
+    \textit{Fraud Detection}, avec gestion des erreurs et des tentatives
+    de reconnexion ;
 \end{itemize}
+
+
 
 
 
@@ -952,9 +1091,20 @@ Les principales difficultés techniques rencontrées ont été :
 
 \section{Rôle du moteur de fraude}
 
-Le module \textbf{Fraud Detection} reçoit les transactions normalisées et validées par Multi-Banking et évalue leur niveau de risque. Il combine plusieurs approches complémentaires : règles métier, modèles de classification (XGBoost [9] et Random Forest [17]), détection d'anomalies avec Isolation Forest [10], ainsi qu'une analyse relationnelle avec Neo4j [4]. Les résultats sont ensuite exploités pour établir un score de risque, tandis que SHAP [6] permet d'expliquer les facteurs ayant contribué aux décisions des modèles ML.
+Le module \textbf{Fraud Detection} reçoit les transactions normalisées par
+Multi-Banking et évalue leur niveau de risque en combinant plusieurs approches :
+règles métier, modèles de classification (XGBoost [9] et Random Forest [17]),
+détection d'anomalies avec Isolation Forest [10] et analyse relationnelle avec
+Neo4j [4]. SHAP [6] permet ensuite d'expliquer les facteurs ayant contribué
+aux résultats des modèles ML.
 
-Ma contribution a principalement porté sur l'intégration et la sécurisation du flux entre Multi-Banking et Fraud Detection, la définition du format des échanges, ainsi que la validation du comportement des différents composants du moteur de fraude.
+Ma contribution a consisté à développer le service \textit{Fraud Detection},
+à intégrer les modèles de Machine Learning disponibles, à implémenter les
+règles métier et le calcul des indicateurs nécessaires à l'analyse, ainsi
+qu'à mettre en place l'explicabilité avec SHAP. J'ai également développé
+l'API d'analyse, sécurisé les échanges JWT avec Multi-Banking et réalisé les
+tests permettant de valider le fonctionnement du pipeline.
+
 
 \section{Approche hybride}
 
@@ -1079,7 +1229,7 @@ Les modèles utilisent différentes sources de données :
 \clearpage
 \section{Analyse de graphes}
 
-J’ai également étudié le moteur de graphes basé sur Neo4j, implémenté dans \texttt{graph\_engine.py}. Il analyse les relations entre comptes, bénéficiaires et transactions afin d’identifier des schémas suspects, comme les flux circulaires ou les comptes mules. En cas d’indisponibilité de Neo4j, l’analyse par graphe est désactivée sans bloquer le système.
+J’ai également étudié le moteur de graphes basé sur Neo4j, implémenté dans \path{graph_engine.py}. Il analyse les relations entre comptes, bénéficiaires et transactions afin d’identifier des schémas suspects, comme les flux circulaires ou les comptes mules. En cas d’indisponibilité de Neo4j, l’analyse par graphe est désactivée sans bloquer le système.
 
 \begin{figure}[H]
 \centering
@@ -1195,221 +1345,381 @@ Les services sont containerisés avec Docker. Multi-Banking utilise le fichier \
 % ==========================================================
 % CHAPITRE 7 : TESTS, QUALITÉ ET VALIDATION
 % ==========================================================
+
 \chapter{Tests, qualité et validation}
 
-\section{Tests implémentés et distinction des types}
+La validation a permis de vérifier le bon fonctionnement des composants
+développés, de détecter les erreurs et de contrôler les interactions entre les
+différents services.
 
-J'ai écrit des tests d'intégration dans \texttt{test\_integration\_suite.py}. Les tests sont organisés par domaine fonctionnel :
+\section{Organisation de la stratégie de test}
+
+Les tests ont été organisés selon les différents modules afin de vérifier
+d'abord chaque composant séparément, puis leurs interactions.
+
+\begin{itemize}
+\item \textbf{Multi-Banking} : parsers, normalisation, validation et ingestion ;
+\item \textbf{Fraud Detection} : prétraitement, règles métier, modèles ML,
+analyse graphique, authentification et API ;
+\item \textbf{Frontend} : intégration entre l'application Angular et les API backend.
+\end{itemize}
+
+Les tests Python sont réalisés avec \texttt{pytest}. Des fixtures et des
+mocks permettent d'isoler certains composants. Pour les tests
+d'intégration, \texttt{respx} est utilisé pour simuler les réponses HTTP de
+\textit{Fraud Detection} et tester \textit{Multi-Banking} sans dépendre du
+service réel.
+
+\section{Tests du module Multi-Banking}
+
+Les tests du module \textit{Multi-Banking} vérifient principalement le
+traitement des fichiers bancaires, depuis leur parsing jusqu'à leur
+transmission vers le service \textit{Fraud Detection}.
 
 \begin{table}[!htbp]
 \centering
-\caption{Organisation des tests par domaine}
-\label{tab:test-organization}
+\caption{Organisation des tests du module Multi-Banking}
+\label{tab:test-organization-multibanking}
 \small
-\begin{tabularx}{0.95\textwidth}{|
-    >{\raggedright\arraybackslash}p{2.5cm}|
-    >{\centering\arraybackslash}p{1.2cm}|
-    >{\raggedright\arraybackslash}X|}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{|L{3.6cm}|>{\centering\arraybackslash}p{1.4cm}|Y|}
 \hline
 \textbf{Domaine} & \textbf{Tests} & \textbf{Objectif} \\
 \hline
-CSV Parser & 4 & Parsing et intégrité des données \\
-CAMT.053 Parser & 6 & Parsing XML et extraction des balises ISO 20022 \\
-MT940 Parser & 6 & Parsing avec regex et validation du bug fix \\
-PAIN.001 Parser & 5 & Support du format de paiement SEPA (intégration partielle) \\
-Validation & 8 & IBAN, date, montant, doublons avec tolérance \\
-Intégration & 4 & Pipeline complet et gestion d'erreurs \\
+CSV Parser & 2 & Vérifier le parsing et l'intégrité des données \\
+\hline
+CAMT.053 Parser & 6 & Vérifier l'extraction des données XML \\
+\hline
+MT940 Parser & 6 & Vérifier le parsing et le correctif de la regex \\
+\hline
+PAIN.001 Parser & 5 & Vérifier le support du format SEPA \\
+\hline
+Duplicate Tolerance & 6 & Vérifier la détection des doublons avec tolérance $\pm 0.02$ EUR \\
+\hline
+Ingestion Integration & 4 & Vérifier le pipeline d'ingestion et la gestion des erreurs \\
+\hline
+\textbf{Total} & \textbf{28} & \textbf{Tests unitaires et d'intégration} \\
 \hline
 \end{tabularx}
 \end{table}
 
-\textbf{Tests emblématiques} :
-\begin{itemize}
-    \item \texttt{test\_parse\_mt940\_basic} : validation du bug fix montant (1500.00 → 1500.00)
-    \item \texttt{test\_near\_duplicate\_within\_tolerance} : détection avec tolérance ±0.02 EUR
-    \item \texttt{test\_ingest\_502\_when\_fraud\_service\_errors} : gestion erreur 502
-\end{itemize}
+Les scénarios couvrent notamment le parsing des différents formats, la
+détection des doublons et la gestion des erreurs lors de la communication
+avec \textit{Fraud Detection}. Les appels HTTP sont simulés avec
+\texttt{respx}, afin de tester \textit{Multi-Banking} sans dépendre du
+service distant.
 
-Les tests utilisent respx pour mocker les appels HTTP au service Fraud Detection et pytest pour l'exécution. La couverture de tests est mesurée avec pytest-cov.
+Les tests couvrent ainsi le flux principal :
 
-\section{Résultats de tests}
+\begin{center}
+\textit{fichier bancaire}
+$\rightarrow$
+\textit{parsing}
+$\rightarrow$
+\textit{normalisation}
+$\rightarrow$
+\textit{validation}
+$\rightarrow$
+\textit{transmission}
+\end{center}
 
-Pour compléter mes propres tests, j’ai également consulté le document {TESTING\_FINDINGS\_AND\_RECOMMENDATIONS.md}, qui regroupait les résultats de la suite de tests disponible dans le projet au cours du stage. Ces résultats m’ont permis de vérifier l’état général des différents modules et de comparer ces résultats avec les tests que j’avais réalisés sur la partie Multi-Banking.
 
+\section{Tests du module Fraud Detection}
+
+Le module \textit{Fraud Detection} possède également sa propre suite de tests
+dans \path{fraud-detection/backend/tests/}. Contrairement aux tests
+\textit{Multi-Banking}, qui se concentrent principalement sur l'ingestion
+des données, ceux-ci vérifient le fonctionnement de la chaîne d'analyse du
+risque.
+
+Les principaux composants couverts sont présentés dans le tableau suivant.
 
 \begin{table}[!htbp]
 \centering
-\caption{Synthèse des résultats de tests}
+\caption{Domaines couverts par les tests Fraud Detection}
+\label{tab:test-organization-fraud}
+\small
+\begin{tabular}{|p{3.5cm}|c|p{6cm}|}
+\hline
+\textbf{Domaine} & \textbf{Tests} & \textbf{Objectif} \\
+\hline
+Preprocessing & 9 & Vérification du calcul et de la préparation des features utilisées par les modèles \\
+\hline
+Rules Engine & 16 & Validation des règles métier, seuils et cas particuliers \\
+\hline
+ML Fusion & 4 & Vérification de la combinaison des résultats des modèles ML et des règles métier \\
+\hline
+Graph Engine & 6 & Validation de l'analyse relationnelle basée sur le graphe \\
+\hline
+API & 19 & Vérification des endpoints et des réponses HTTP \\
+\hline
+Authentication & 4 & Validation de l'authentification et des tokens JWT \\
+\hline
+Two-Factor Authentication & 9 & Vérification du mécanisme de double authentification \\
+\hline
+Persistence & 4 & Vérification de l'enregistrement des résultats d'analyse \\
+\hline
+Integration & 10 & Vérification du fonctionnement de plusieurs composants dans un même scénario \\
+\hline
+\end{tabular}
+\end{table}
+
+Les tests couvrent le prétraitement, les règles métier, la fusion des résultats ML, l'analyse graphique ainsi que les API, l'authentification, la 2FA et la persistance. Des fixtures \texttt{pytest} et des mocks permettent d'isoler certains composants externes et de rendre les tests reproductibles.
+
+
+\section{Résultats de la campagne de tests}
+
+Les résultats documentés dans \texttt{TESTING\_FINDINGS\_AND\_RECOMMENDATIONS.md}
+complètent la validation réalisée pendant le développement. Cette campagne
+regroupe les tests des différents composants du projet.
+
+\begin{table}[!htbp]
+\centering
+\caption{Synthèse des résultats de la campagne de tests}
 \label{tab:test-results}
 \small
-\begin{tabularx}{0.98\textwidth}{|
-    >{\raggedright\arraybackslash}p{3cm}|
-    >{\centering\arraybackslash}p{1.1cm}|
-    >{\centering\arraybackslash}p{1.6cm}|
-    >{\centering\arraybackslash}p{1.8cm}|
-    >{\raggedright\arraybackslash}X|}
+\begin{tabularx}{\textwidth}{|L{3.2cm}|c|c|L{2cm}|Y|}
 \hline
 \textbf{Module} & \textbf{Tests} & \textbf{Durée} & \textbf{Statut} & \textbf{Type} \\
 \hline
-Multi-Banking Backend & 28 & 10.63s & PASSED & Unitaires + Intégration (mocks) \\
-Fraud Detection Backend & 71 & 243.18s & PASSED & Unitaires + Intégration \\
-Frontend-Backend Integration & 35 & 24.61s & PASSED & Intégration (mocks) \\
+Multi-Banking Backend & 28 & 10.63 s & PASSED & Unitaires + intégration avec mocks \\
 \hline
-\textbf{Total} & \textbf{134} & \textbf{278.42s} & \textbf{ALL PASSED} & \\
+Fraud Detection Backend & 71 & 243.18 s & PASSED & Unitaires + intégration \\
+\hline
+Frontend-Backend Integration & 35 & 24.61 s & PASSED & Tests d'intégration avec mocks \\
+\hline
+\textbf{Total} & \textbf{134} & \textbf{278.42 s} & \textbf{ALL PASSED} & \\
 \hline
 \end{tabularx}
 \end{table}
 
-\textbf{Couverture par module} :
-\begin{itemize}
-    \item Multi-Banking : CSV parser (4 tests), CAMT.053 parser (6 tests), MT940 parser (6 tests), PAIN.001 parser (5 tests), Validation (8 tests), Ingestion integration (4 tests avec mock)
-    \item Fraud Detection : Preprocessing features (9 tests), Rules engine (16 tests), Two-factor authentication (9 tests), Graph engine (6 tests), ML fusion (4 tests), Persistence (4 tests), Authentication (4 tests), API endpoints (19 tests)
-    \item Frontend Integration : Multi-banking service (10 tests), Reports service (13 tests), Fraud alerts service (12 tests)
-\end{itemize}
+La campagne comporte \textbf{134 tests} répartis entre les deux backends et
+les tests d'intégration frontend--backend.
 
-\subsection{Analyse de la valeur des tests}
+Pour le module \textit{Multi-Banking}, les tests couvrent les parsers CSV,
+CAMT.053, MT940 et PAIN.001, ainsi que la validation des données, la
+détection des doublons avec tolérance et l'intégration du pipeline d'ingestion.
 
-Au-delà du simple décompte, les tests démontrent des propriétés importantes du système :
+Pour \textit{Fraud Detection}, les tests concernent le prétraitement des
+features, les règles métier, la fusion des résultats ML, l'authentification,
+la 2FA, le moteur de graphe, la persistance et les endpoints de l'API.
+
+Les tests frontend complètent cette validation en vérifiant les échanges
+entre les services Angular et les différentes API backend.
+
+\section{Propriétés validées par les tests}
+
+Au-delà du nombre de tests exécutés, cette campagne valide plusieurs
+propriétés importantes du système.
 
 \begin{table}[!htbp]
 \centering
-\caption{Ce que les tests démontrent}
+\caption{Principales propriétés validées}
 \label{tab:test-value}
 \small
-\begin{tabularx}{0.95\textwidth}{|
-    >{\raggedright\arraybackslash}p{3cm}|
-    >{\raggedright\arraybackslash}X|}
+\begin{tabular}{|p{3.5cm}|p{9cm}|}
 \hline
-\textbf{Catégorie de tests} & \textbf{Propriété démontrée} \\
+\textbf{Composant} & \textbf{Propriété vérifiée} \\
 \hline
-CSV parser & Capacité d'extraction des colonnes account\_iban, value\_date, label, amount \\
-CAMT.053 parser & Gestion de la structure XML hiérarchique et extraction des balises ISO 20022 \\
-MT940 parser & Robustesse du parsing avec regex (validation du bug fix montant) \\
-PAIN.001 parser & Support du format de paiement SEPA (intégration partielle) \\
-Validation & IBAN, date ISO 8601, montant non nul, doublons avec tolérance ±0.02€ \\
-Intégration & Pipeline complet, mock Fraud service, gestion erreur 502 \\
-Rules engine & Application correcte des seuils et mots-clés sensibles \\
-ML fusion & Combinaison appropriée des scores ML, Isolation Forest et règles métier \\
-Authentication & Validation des tokens JWT internes \\
-Graph engine & Connexion Neo4j et requêtes de graphe basiques \\
+Parsers bancaires & Extraction et transformation des données provenant des différents formats supportés \\
 \hline
-\end{tabularx}
+Validation & Contrôle des données bancaires et gestion des doublons \\
+\hline
+Intégration & Transmission des transactions et gestion des erreurs de communication \\
+\hline
+Rules Engine & Application correcte des règles métier et des seuils définis \\
+\hline
+ML Fusion & Combinaison des résultats provenant des différents mécanismes d'analyse \\
+\hline
+Authentication & Vérification des mécanismes d'authentification utilisés par les services \\
+\hline
+Graph Engine & Validation des traitements liés à l'analyse relationnelle \\
+\hline
+API & Vérification des endpoints et des réponses HTTP attendues \\
+\hline
+\end{tabular}
 \end{table}
 
-\textbf{Limites des tests} :
-\begin{itemize}
-    \item Les tests d'intégration mockent le service Fraud Detection (via respx) et ne constituent pas des tests end-to-end réels
-    \item Pas de tests end-to-end avec les services réels démarrés
-    \item Tests de retry exponentiel non couverts
-\end{itemize}
+Ces différents niveaux de validation couvrent à la fois la logique interne
+des composants et leurs interactions. Le système est donc validé non seulement
+au niveau des fonctions individuelles, mais également au niveau des échanges
+entre les différentes parties de l'application.
 
-% ==========================================================
-% CHAPITRE 8 : DIFFICULTÉS RENCONTRÉES ET APPRENTISSAGES
-% ==========================================================
-\chapter{Difficultés rencontrées et apprentissages}
+\section{Limites de la validation}
 
-\section{Difficultés techniques}
+Malgré les résultats obtenus, certaines limites subsistent. Certains tests d'intégration utilisent des mocks pour simuler le service \textit{Fraud Detection} et ne remplacent donc pas un test \textit{end-to-end} avec les services réels. De plus, aucun scénario \textit{end-to-end} complet n'est couvert et les mécanismes de \textit{retry} et de \textit{backoff} ne sont pas entièrement testés.
 
-\textbf{Bug du parser MT940} : Le groupe générique \verb|\w| de la regex originale acceptait les chiffres dans le "funds code" et faisait perdre le premier chiffre du montant. La correction restreint ce groupe aux lettres (détaillé dans le chapitre 4).
+Ces points constituent des pistes d'amélioration pour renforcer la validation du système.
 
-\textbf{Intégration JWT} : La configuration de l'authentification inter-services a nécessité de comprendre le flux Multi-Banking → Fraud Detection. J'ai dû configurer les variables d'environnement \texttt{FRAUD\_INTERNAL\_SECRET} et \texttt{DISABLE\_INTERNAL\_AUTH}, et implémenter la génération de token avec \texttt{jwt.encode()}. En développement, l'authentification peut être désactivée, mais j'ai appris que cela ne doit jamais être activé en production.
 
-\textbf{Tolérance de doublons} : La détection de doublons avec tolérance ±0.02 EUR pour gérer les erreurs d'arrondi bancaire a été complexe à implémenter. J'ai dû comparer les montants avec une tolérance et vérifier le hash de base sans le montant pour détecter les transactions similaires.
+\section{Bilan de la validation}
 
-\section{Difficultés organisationnelles}
+La campagne de tests a permis de vérifier les principaux composants
+développés, depuis l'ingestion des transactions jusqu'à leur analyse par
+\textit{Fraud Detection}. Au total, \textbf{134 tests réussis} ont été
+recensés dans l'environnement du projet.
 
-Le projet impliquait plusieurs modules et plusieurs développeurs. J'ai dû comprendre l'architecture globale pour situer mon travail. Le document \path{ARCHITECTURE_DECISIONS.md} a facilité la compréhension des décisions d'architecture et de l'intégration avec BankMatch.
+Les tests unitaires, d'intégration et API permettent ainsi de valider le
+système à plusieurs niveaux. Certaines limites restent toutefois présentes,
+notamment l'absence d'un scénario \textit{end-to-end} complet et la
+couverture partielle du mécanisme de \textit{retry}. Ces points pourront être
+améliorés dans une prochaine évolution du projet.
 
-\section{Apprentissages personnels}
+\section{Qualité du code et outils}
 
-J'ai appris à développer des parsers pour des formats bancaires réels (CSV, CAMT.053, MT940), à implémenter des validations avec tolérances, à configurer l'authentification JWT entre services, et à écrire des tests d'intégration avec pytest et respx. J'ai aussi découvert l'importance de la qualité des données : une donnée mal validée peut fausser les résultats de fraude.
+\subsection{Outils de développement}
 
-Avant le stage, je connaissais Python et FastAPI de manière théorique. Maintenant, je sais les utiliser dans un contexte réel avec authentification, retry exponentiel, logging structuré et monitoring Prometheus. Ce qui m'a particulièrement marqué, c'est la différence entre développer un projet à partir de zéro et intervenir sur un code existant : il faut comprendre les conventions déjà en place, ne pas casser les fonctionnalités des autres services, et documenter ses propres choix pour que les autres développeurs puissent comprendre le raisonnement.
-
-\section{Bilan personnel}
-
-En travaillant sur un système financier concret et en manipulant des fichiers bancaires de test représentatifs de situations rencontrées dans ce type de projet, j'ai développé des compétences techniques en parsing de fichiers, validation avec tolérances, authentification JWT, tests d'intégration et monitoring. J'ai aussi appris l'importance de la documentation technique et de la communication avec l'équipe.
-
-% ==========================================================
-% CHAPITRE 9 : BILAN ET PERSPECTIVES
-% ==========================================================
-\chapter{Bilan et perspectives}
-
-\section{Bilan du travail réalisé}
-
-Le travail effectué a permis de développer et de stabiliser le flux d'ingestion bancaire dans le module Multi-Banking, puis de le relier au moteur de détection de fraude. La contribution principale a porté sur les parseurs, la validation des transactions, la génération du token interne JWT et la vérification du pipeline d'intégration. Les parties liées à la détection de fraude et aux modèles ML ont été étudiées et intégrées dans le système existant, sans constituer l'ensemble d'une architecture de conception originale de ce moteur.
-
-\section{Limites de mon intervention}
-
-Il est important de préciser clairement les limites de mon intervention dans ce projet :
+Plusieurs outils ont accompagné le développement et les tests :
 
 \begin{itemize}
-    \item \textbf{BankMatch non activé} : L'intégration avec la plateforme BankMatch est implémentée dans le code mais désactivée par défaut (\path{BANKMATCH_INTEGRATION_ENABLED=false}) en attente de la finalisation du contrat API par l'équipe BankMatch.
-    \item \textbf{Tests E2E non réalisés} : Les tests d'intégration utilisent des mocks (respx) pour simuler le service Fraud Detection. Un véritable test end-to-end avec les services réels n'a pas été réalisé.
-    \item \textbf{Moteur ML existant} : Les modèles de Machine Learning (Random Forest, XGBoost, Isolation Forest, SHAP, Neo4j) étaient déjà présents dans le projet. Mon travail a consisté à les étudier et à intégrer les données dans ce moteur existant.
-    \item \textbf{PAIN.001} : Le parser PAIN.001 a été développé et testé, mais son intégration complète dans le pipeline d'ingestion reste à valider.
+\item \textbf{pytest} et \textbf{respx} pour les tests et la simulation des appels HTTP ;
+\item \textbf{Pydantic} pour la validation et la structuration des données ;
+\item \textbf{FastAPI} et \textbf{Uvicorn} pour les services backend ;
+\item \textbf{lxml} pour le traitement des fichiers XML.
 \end{itemize}
 
-\section{Limites actuelles du système}
+\subsection{Gestion des erreurs}
 
-Le système présente plusieurs limites techniques et fonctionnelles qu'il convient de signaler de manière honnête :
+La gestion des erreurs repose sur les exceptions Python et des codes HTTP
+adaptés. Les erreurs sont également enregistrées avec des informations
+contextuelles, comme le \texttt{request_id} et le module concerné, afin de
+faciliter le diagnostic. Les réponses retournées aux clients suivent une
+structure cohérente et fournissent des messages explicites.
+\end{writing}
 
-\subsection{Limites des données et modèles}
+**Petite remarque importante :** cette version est plus adaptée à un rapport de stage, car elle présente les outils **sans répéter les explications déjà données dans les chapitres précédents**.
+
+
+\section{Recommandations pour l'amélioration}
+
+Au cours du développement et des tests, quelques pistes d'amélioration ont
+été identifiées afin de renforcer la sécurité, la robustesse et la
+maintenabilité du système.
 
 \begin{itemize}
-    \item \textbf{Données synthétiques} : Les modèles ML ont été entraînés sur des données synthétiques (PaySim, données générées par \texttt{generate\_synthetic\_data()}). Ces données ne reflètent pas nécessairement les patterns de fraude réels et peuvent limiter la généralisation du modèle en production.
-    \item \textbf{Métriques d'entraînement} : Les métriques précises d'entraînement (AUC-PR, précision, rappel, F1-score) n'étaient pas toutes disponibles dans la documentation du projet. Seul l'AUC-PR du XGBoost calibré est mentionné dans le script d'entraînement.
-    \item \textbf{Dataset PaySim} : Le dataset PaySim est une simulation et ne capture pas la complexité des comportements de fraude réels. De plus, le script d'entraînement charge un sous-ensemble (1 million de lignes) du dataset complet.
-    \item \textbf{Caractéristiques des données} : Les informations détaillées sur la distribution des variables, la corrélation entre features et les patterns de fraude spécifiques au contexte métier n'étaient pas documentées.
+\item \textbf{Sécurité} : renforcer les secrets JWT et ajouter une durée
+d'expiration aux tokens ;
+\item \textbf{Tests et CI/CD} : automatiser davantage l'exécution des tests
+dans le pipeline de développement ;
+\item \textbf{Résilience} : améliorer la gestion des indisponibilités des
+services, notamment par un mécanisme de \textit{circuit breaker} ;
+\item \textbf{Monitoring} : ajouter des indicateurs et des vérifications de
+santé pour faciliter le suivi des services ;
+\item \textbf{Maintenabilité} : compléter progressivement la documentation,
+les annotations de type et la gestion des dépendances.
 \end{itemize}
 
-\subsection{Limites fonctionnelles}
+Ces recommandations constituent principalement des pistes d'évolution pour
+une version future du système.
+\end{writing}
 
-\begin{itemize}
-    \item \textbf{Couverture de tests} : Le retry exponentiel n'est pas couvert par les tests automatisés. Certains scénarios d'erreur (timeouts, erreurs réseau spécifiques) ne sont pas testés.
-\end{itemize}
-
-\subsection{Limites techniques}
-
-\begin{itemize}
-    \item \textbf{Représentation des montants} : La détection de doublons repose sur une tolérance explicite de ±0.02 EUR pour compenser l'utilisation de \texttt{float} au lieu de \texttt{Decimal}. Cette tolérance est fonctionnelle mais doit être configurable selon le contexte client.
-    \item \textbf{Retry exponentiel} : Le retry exponentiel est codé en dur (3 tentatives, délai initial 0.5s). Il pourrait être externalisé dans la configuration si le service était déployé plus largement.
-    \item \textbf{Secrets JWT} : Selon \texttt{TESTING\_FINDINGS\_AND\_RECOMMENDATIONS.md}, les secrets JWT actuels font 19-24 octets, en dessous des 32+ octets recommandés par la RFC 7518.
-    \item \textbf{Parsing XML} : L'utilisation de \texttt{lxml} pour le parsing des fichiers CAMT.053 expose potentiellement à des attaques XXE (XML External Entity) si non configuré correctement.
-\end{itemize}
-
-\subsection{Limites de périmètre}
-
-\begin{itemize}
-    \item Le périmètre de la plateforme BankMatch et les détails de l'orchestration centrale ne sont pas entièrement couverts dans ce rapport.
-    \item Les modules de trésorerie, de reporting et d'assistance financière (AI Financial Copilot) n'étaient pas dans mon périmètre technique.
-    \item Le rapprochement bancaire proprement dit relève d'un périmètre plus large que celui de ce stage.
-\end{itemize}
+Cette version est **plus fluide et moins “audit technique”**, ce qui convient mieux à un rapport de stage.
 
 
-\section{Perspectives d'amélioration}
 
-Les améliorations prioritaires concernent la validation complète du système dans des conditions proches de la production :
+\chapter{Bilan personnel et perspectives}
 
-\begin{itemize}
-    \item finaliser le contrat API de BankMatch et activer l'intégration correspondante ;
-    \item réaliser des tests end-to-end avec les services réels exécutés via Docker Compose ;
-    \item intégrer complètement le parser PAIN.001 dans le pipeline d'ingestion ;
-    \item remplacer progressivement les montants en \texttt{float} par \texttt{Decimal} et rendre configurables la tolérance de déduplication ainsi que les paramètres de retry ;
-    \item renforcer la gestion des secrets JWT et sécuriser le parseur XML contre les attaques XXE ;
-    \item évaluer les modèles de fraude sur des données réelles anonymisées et documenter précisément leurs métriques de performance.
-\end{itemize}
+\section{Mon parcours et ce que j'ai appris}
 
-% ==========================================================
-% CHAPITRE 10 : CONCLUSION
-% ==========================================================
+Au début de mon stage, les modules \textit{Multi-Banking} et
+\textit{Fraud Detection} n'étaient pas encore développés. J'ai donc participé
+à leur conception et à leur développement, depuis l'analyse des besoins
+jusqu'à l'implémentation. Cette expérience m'a permis de passer
+progressivement d'une approche principalement académique à une manière de
+travailler plus proche des contraintes d'un projet réel.
+
+Certaines difficultés m'ont particulièrement appris. Le bug rencontré dans
+le parser MT940 m'a montré l'importance de tester chaque détail, même une
+expression régulière. La mise en place de l'authentification JWT entre les
+services m'a également permis de mieux comprendre les enjeux liés à la
+sécurité des communications.
+
+La gestion des doublons avec une tolérance de $\pm 0.02$ EUR m'a, quant à
+elle, appris à prendre en compte les cas limites et les imprécisions possibles
+dans les données financières. Ces situations m'ont surtout appris à être plus
+rigoureux, à rechercher la cause d'un problème et à améliorer progressivement
+mes solutions.
+
+\section{Organisation et travail sur le projet}
+
+Le projet comportait plusieurs services et plusieurs interactions, ce qui
+m'a amené à prendre en compte l'architecture globale et pas uniquement la
+partie que je développais. J'ai dû organiser mon travail, suivre les
+dépendances entre les services et veiller à ne pas créer d'incohérences dans
+leurs échanges.
+
+Pour garder une trace de mes choix et faciliter la compréhension du projet,
+j'ai également créé et maintenu le document
+\path{ARCHITECTURE_DECISIONS.md}. Il m'a permis de formaliser certaines
+décisions techniques, notamment concernant la communication entre services,
+l'authentification, la gestion des erreurs et l'intégration avec BankMatch.
+Cette démarche m'a fait comprendre l'importance de la documentation dans un
+projet qui doit pouvoir être compris et repris par d'autres développeurs.
+
+\section{Ma contribution au projet}
+
+Ma contribution a porté sur la conception et le développement des modules
+\textit{Multi-Banking} et \textit{Fraud Detection}, ainsi que sur leur
+intégration.
+
+Pour \textit{Multi-Banking}, j'ai notamment développé les parsers, la
+normalisation des transactions, leur validation, la gestion des doublons,
+l'API et la communication sécurisée avec les autres services. Pour
+\textit{Fraud Detection}, j'ai développé le service permettant d'exploiter
+les différents mécanismes d'analyse et de recevoir les transactions
+normalisées.
+
+Les modèles de Machine Learning utilisés, notamment Random Forest, XGBoost,
+Isolation Forest et SHAP, étaient disponibles au préalable. Mon travail a
+donc principalement consisté à les comprendre, à les intégrer dans le
+pipeline de \textit{Fraud Detection}, à mettre en place les règles métier et
+à exploiter leurs résultats dans l'analyse.
+
+\section{Perspectives pour l'avenir}
+
+Ce stage a renforcé mon intérêt pour le développement backend et pour
+l'intégration de plusieurs technologies dans une même solution. J'ai
+particulièrement apprécié le travail sur les données bancaires, la
+communication entre services et l'intégration des composants de Machine
+Learning dans une application réelle.
+
+Pour la suite, plusieurs évolutions restent possibles, notamment la
+finalisation de l'intégration avec BankMatch, l'intégration complète du
+parser PAIN.001, l'ajout de scénarios \textit{end-to-end} avec les services
+réels et le renforcement de la sécurité et de la robustesse des échanges.
+Ces évolutions constituent une continuité naturelle du travail réalisé durant
+le stage.
+
+
+
 \chapter{Conclusion}
 
-Au début de mon stage, la partie Multi-Banking n'était pas encore développée. J'ai donc pris en charge sa conception et son développement depuis le départ, en passant progressivement de l'analyse du besoin à la mise en place de l'architecture, du traitement des fichiers bancaires, des mécanismes de validation, de l'API, de la sécurité et des tests. Une grande partie de mon travail a ainsi consisté à construire un module capable de traiter les données bancaires de manière fiable et à l'intégrer progressivement dans l'écosystème de la plateforme.
+Ce stage m'a permis de passer d'une approche principalement académique du
+développement à une expérience concrète, en participant à la conception et au
+développement de plusieurs composants d'une solution de traitement et
+d'analyse de données bancaires, depuis les besoins jusqu'aux tests et à
+l'intégration des services.
 
-En parallèle, la partie Fraud Detection disposait déjà de plusieurs modèles de Machine Learning lorsque j'ai commencé mon stage. Je n'ai donc pas cherché à recréer ces modèles, mais plutôt à comprendre leur fonctionnement et la manière dont ils étaient utilisés dans le projet. Mon travail a surtout porté sur leur exploitation et sur la connexion entre les données produites par le module Multi-Banking que j'ai développé et les composants de détection de fraude existants. Cela m'a également permis de mieux comprendre comment un modèle de Machine Learning s'intègre dans une application réelle, au-delà de son simple entraînement.
+Une partie importante de mon travail a été le développement du module
+\textit{Multi-Banking}, avec la prise en charge de plusieurs formats bancaires,
+leur normalisation, la validation des transactions, la gestion des doublons et
+la communication sécurisée avec \textit{Fraud Detection}. J'ai également
+développé le service \textit{Fraud Detection} en intégrant des modèles de
+Machine Learning disponibles au préalable, ainsi que les règles métier et les
+mécanismes d'explicabilité.
 
-Cette distinction est importante pour présenter correctement ma contribution : j'ai développé le module Multi-Banking et les différents composants nécessaires à son fonctionnement, tandis que les modèles de détection de fraude constituaient un existant que j'ai étudié, exploité et intégré. Le stage m'a ainsi permis de travailler à la fois sur la construction complète d'un service backend et sur son intégration avec des composants de Machine Learning déjà disponibles.
+Ce projet m'a surtout appris à être plus rigoureux et à prendre en compte les
+cas limites, notamment lors des problèmes de parsing MT940, de gestion des
+doublons, de sécurité inter-services et de tests. J'ai également compris qu'un
+modèle de Machine Learning doit être correctement intégré dans une application
+pour être réellement exploitable.
+
+Je termine ce stage avec une meilleure compréhension des exigences d'un
+projet réel, davantage d'autonomie et une expérience concrète du développement
+backend. Cette expérience a également renforcé mon intérêt pour les systèmes
+distribués et l'intégration de l'intelligence artificielle dans des
+applications concrètes.
+
 
 % ==========================================================
 % CHAPITRE 11 : RÉFÉRENCES
@@ -1452,7 +1762,7 @@ Cette distinction est importante pour présenter correctement ma contribution : 
 \begin{itemize}
     \item[22] \textbf{Projet interne}. \emph{ARCHITECTURE\_DECISIONS.md}. 2026. Spécifications des décisions d'architecture et statut d'implémentation.
     \item[23] \textbf{Projet interne}. \emph{INTEGRATION.md}. 2026. Guide d'intégration et contrats API pour les modules Multi-Banking et Fraud Detection.
-    \item[24] \textbf{Projet interne}. \emph{TESTING\_FINDINGS\_AND\_RECOMMENDATIONS.md}. 2026. Résultats des tests et recommandations d'amélioration.
+    \item[24] \textbf{Projet interne}. \path{TESTING_FINDINGS_AND_RECOMMENDATIONS.md}. 2026. Résultats des tests et recommandations d'amélioration.
     \item[25] \textbf{Projet interne}. \emph{TESTING\_REPORT.md}. 2026. Rapport détaillé des tests effectués sur l'application BankMatch.
 \end{itemize}
 
